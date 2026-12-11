@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif: "Lora", Georgia, serif;
+  --color-parchment: #FAF6EE;
+  --color-parchment-deep: #F2E9D8;
+  --color-embroidery: #8B1E24;
+  --color-embroidery-dark: #6D151A;
+  --color-meadow: #2E5339;
+  --color-meadow-soft: #4A7254;
+  --color-walnut: #3E2723;
+  --color-walnut-muted: #6B5344;
+  --color-sunlight: #C88E2B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF6EE;
+    color: #3E2723;
+    font-family: "Lora", Georgia, serif;
+  }
+
+  body {
+    background-color: #FAF6EE;
+    color: #3E2723;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+}
+
+/* Warm parchment paper texture & open book spine shadow */
+.storybook-paper {
+  background-color: #FCF9F2;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(229, 183, 86, 0.08) 0px, transparent 55%),
+    radial-gradient(at 85% 85%, rgba(139, 30, 36, 0.04) 0px, transparent 50%);
+}
+
+.book-spine-left {
+  background-image: linear-gradient(
+    to right,
+    rgba(62, 39, 35, 0) 88%,
+    rgba(62, 39, 35, 0.05) 96%,
+    rgba(62, 39, 35, 0.11) 100%
+  );
+}
+
+.book-spine-right {
+  background-image: linear-gradient(
+    to left,
+    rgba(62, 39, 35, 0) 88%,
+    rgba(62, 39, 35, 0.05) 96%,
+    rgba(62, 39, 35, 0.11) 100%
+  );
+}
+
+/* Gentle meadow animations (compositor-only transform & opacity) */
+@keyframes sunlightDapple {
+  0%, 100% {
+    opacity: 0.42;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.68;
+    transform: translate3d(8px, 6px, 0) scale(1.04);
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-1.5deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(2deg) translate3d(3px, 1px, 0);
+  }
+}
+
+@keyframes grassSway {
+  0%, 100% {
+    transform: skewX(-2deg) rotate(-1deg);
+  }
+  50% {
+    transform: skewX(2.5deg) rotate(1.5deg);
+  }
+}
+
+@keyframes bookGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.09);
+  }
+}
+
+@keyframes hotspotHalo {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.18;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes pageFlutter {
+  0%, 100% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(-18deg);
+  }
+}
+
+.animate-sunlight {
+  animation: sunlightDapple 7s ease-in-out infinite;
+}
+
+.animate-sway {
+  transform-origin: top center;
+  animation: gentleSway 6.5s ease-in-out infinite;
+}
+
+.animate-grass {
+  transform-origin: bottom center;
+  animation: grassSway 4.8s ease-in-out infinite;
+}
+
+.animate-book-glow {
+  animation: bookGlow 4.2s ease-in-out infinite;
+}
+
+.animate-hotspot-halo {
+  animation: hotspotHalo 3.4s ease-in-out infinite;
+}
+
+.animate-page-flutter {
+  animation: pageFlutter 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sunlight,
+  .animate-sway,
+  .animate-grass,
+  .animate-book-glow,
+  .animate-hotspot-halo,
+  .animate-page-flutter {
+    animation: none;
+  }
+}

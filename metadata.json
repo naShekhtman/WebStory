@@ -1,0 +1,6 @@
+{
+  "name": "Bunica's Meadow Tales",
+  "description": "An interactive Moldovan folklore storytelling experience beneath the oak tree with Bunica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
